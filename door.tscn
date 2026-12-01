@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://pedt1da2hk3k"]
+
+[ext_resource type="Script" uid="uid://dnq7vqw1yct1v" path="res://door.gd" id="1_ba8gm"]
+[ext_resource type="Script" uid="uid://bgxktcbsi5miy" path="res://door_opening.gd" id="2_v6xrn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fl4j6"]
+size = Vector3(0.8, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_si0uo"]
+size = Vector3(0.8, 2, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_v6xrn"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.35
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0phs7"]
+height = 0.35
+radius = 0.08
+
+[node name="Door" type="Node3D" unique_id=1059304420]
+script = ExtResource("1_ba8gm")
+
+[node name="DoorObject" type="Area3D" parent="." unique_id=1949189702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+collision_layer = 0
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorObject" unique_id=1310023751]
+mesh = SubResource("BoxMesh_fl4j6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorObject" unique_id=1680595337]
+shape = SubResource("BoxShape3D_si0uo")
+
+[node name="DoorKnob" type="Area3D" parent="DoorObject" unique_id=207552320 groups=["door"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.284, 0, 0)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_v6xrn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorObject/DoorKnob" unique_id=1757428315]
+mesh = SubResource("CylinderMesh_v6xrn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorObject/DoorKnob" unique_id=2068247283]
+shape = SubResource("CylinderShape3D_0phs7")
+
+[connection signal="clicked" from="DoorObject/DoorKnob" to="." method="_on_door_knob_clicked"]
