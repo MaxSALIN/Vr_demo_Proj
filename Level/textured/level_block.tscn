@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cmi2fe51pnf0m"]
+
+[ext_resource type="PackedScene" uid="uid://cavsxod72qmbg" path="res://Level/textured/rooms/hallway.tscn" id="1_psvwb"]
+[ext_resource type="PackedScene" uid="uid://ca3wor62qee0i" path="res://Level/textured/rooms/entry.tscn" id="2_5utvg"]
+[ext_resource type="PackedScene" uid="uid://dj7xb1xnaqu3w" path="res://Level/textured/rooms/bathroom.tscn" id="3_u4q8p"]
+[ext_resource type="PackedScene" uid="uid://bho1f0psrw4hk" path="res://Level/textured/rooms/m_bedroom.tscn" id="4_w60l0"]
+[ext_resource type="PackedScene" uid="uid://c3d7slml5hufg" path="res://Level/textured/rooms/kitchen_living_r.tscn" id="5_7en7w"]
+[ext_resource type="PackedScene" uid="uid://rgxfr5epok0g" path="res://Level/textured/rooms/c_bedroom.tscn" id="6_qx1jy"]
+
+[node name="LevelBlock" type="Node3D" unique_id=1596481003]
+
+[node name="Hallway" parent="." unique_id=2091208840 instance=ExtResource("1_psvwb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5977421, -0.0047171116, 2.8750107)
+
+[node name="Entry" parent="." unique_id=414907670 instance=ExtResource("2_5utvg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12936716, 0, -0.050974786)
+
+[node name="Bathroom" parent="." unique_id=1258746923 instance=ExtResource("3_u4q8p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0277576, 0, 1.5904559)
+
+[node name="m_bedroom" parent="." unique_id=279644376 instance=ExtResource("4_w60l0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9637804, 0, 4.473824)
+
+[node name="kitchen_living_r" parent="." unique_id=1558378595 instance=ExtResource("5_7en7w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6333795, 0, 5.820329)
+
+[node name="c_bedroom" parent="." unique_id=732548468 instance=ExtResource("6_qx1jy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.851991, 0, 7.6129875)

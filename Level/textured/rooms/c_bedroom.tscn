@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://rgxfr5epok0g"]
+
+[ext_resource type="PackedScene" uid="uid://di2uanr4x458e" path="res://Level/textured/doorframe.tscn" id="1_ayu6k"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1cpng"]
+size = Vector2(2.8, 3.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g21bd"]
+size = Vector3(2.928, 2.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j6ikg"]
+size = Vector3(0.2, 2.5, 3.401)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ftvd"]
+size = Vector3(0.12, 2.5, 1.4520772)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x8vcl"]
+size = Vector3(0.12, 0.28113404, 1.1228027)
+
+[node name="c_bedroom" type="Node3D" unique_id=732548468]
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1592462452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19532752, 0, 0.10517281)
+mesh = SubResource("PlaneMesh_1cpng")
+
+[node name="cbw_1" type="MeshInstance3D" parent="." unique_id=1967105155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20095754, 1.2, -1.6390383)
+mesh = SubResource("BoxMesh_g21bd")
+
+[node name="cbw_2" type="MeshInstance3D" parent="." unique_id=1836829346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.664685, 1.2, 0.11011666)
+mesh = SubResource("BoxMesh_j6ikg")
+
+[node name="cbw_3" type="MeshInstance3D" parent="." unique_id=203720541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20095754, 1.2, 1.8270891)
+mesh = SubResource("BoxMesh_g21bd")
+
+[node name="cbw_4" type="MeshInstance3D" parent="." unique_id=1106356091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 1.2, 1.182)
+mesh = SubResource("BoxMesh_7ftvd")
+
+[node name="cbw_5" type="MeshInstance3D" parent="." unique_id=160735346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.261544, 1.2, -1.2760266)
+mesh = SubResource("BoxMesh_7ftvd")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=602600586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2615522, 2.3096344, -0.043165684)
+mesh = SubResource("BoxMesh_x8vcl")
+
+[node name="doorframe" parent="MeshInstance3D7" unique_id=19956624 instance=ExtResource("1_ayu6k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -1.201, 0)
