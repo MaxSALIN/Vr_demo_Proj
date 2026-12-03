@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://4wx6hudxokhl"]
+
+[ext_resource type="Script" uid="uid://bgwgtp5ye8n7k" path="res://turn_face_npc.gd" id="1_5grbl"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fl4j6"]
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_si0uo"]
+height = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_jjkgn"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b0r08"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fl4j6"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fl4j6"]
+material = SubResource("StandardMaterial3D_fl4j6")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_si0uo"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ibyta"]
+material = SubResource("StandardMaterial3D_si0uo")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fl4j6"]
+radius = 5.0
+
+[node name="TurnFaceNPC" type="Node3D" unique_id=340370603]
+script = ExtResource("1_5grbl")
+
+[node name="Body" type="Area3D" parent="." unique_id=155040689]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1201226516]
+mesh = SubResource("CapsuleMesh_fl4j6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=419462190]
+shape = SubResource("CapsuleShape3D_si0uo")
+
+[node name="Head" type="Area3D" parent="Body" unique_id=1576030691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1692425, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Head" unique_id=1232511056]
+mesh = SubResource("SphereMesh_jjkgn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/Head" unique_id=217579987]
+shape = SubResource("SphereShape3D_b0r08")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Body/Head" unique_id=243201869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.149, 0.119, -0.293)
+mesh = SubResource("SphereMesh_fl4j6")
+
+[node name="RightEye" type="MeshInstance3D" parent="Body/Head" unique_id=2007951331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.149, 0.119, -0.293)
+mesh = SubResource("SphereMesh_ibyta")
+
+[node name="RayCast3D" type="RayCast3D" parent="Body/Head" unique_id=1890768710]
+target_position = Vector3(0, 0, -5)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1560148791]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1711324718]
+shape = SubResource("CylinderShape3D_fl4j6")
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="DetectionArea" to="." method="_on_detection_area_area_exited"]

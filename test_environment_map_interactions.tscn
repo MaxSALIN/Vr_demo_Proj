@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dfvioo5g8ibul" path="res://start_button.gd" id="3_fawhu"]
 [ext_resource type="PackedScene" uid="uid://cs84qhhybe7i2" path="res://xr_origin_3d.tscn" id="4_y1epm"]
 [ext_resource type="PackedScene" uid="uid://pedt1da2hk3k" path="res://door.tscn" id="5_kexqg"]
+[ext_resource type="PackedScene" uid="uid://4wx6hudxokhl" path="res://turn_face_npc.tscn" id="6_2uuf8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nlyf"]
 albedo_texture = ExtResource("2_2uuf8")
@@ -63,5 +64,8 @@ outline_size = 0
 
 [node name="Door" parent="." unique_id=1949189702 instance=ExtResource("5_kexqg")]
 transform = Transform3D(0.9252418, 0, -0.3793779, 0, 1, 0, 0.3793779, 0, 0.9252418, 3.34, 1, -8.816)
+
+[node name="TurnFaceNPC" parent="." unique_id=340370603 instance=ExtResource("6_2uuf8")]
+transform = Transform3D(-0.7783305, 0, 0.6278548, 0, 1, 0, -0.6278548, 0, -0.7783305, -8.058385, 0.43683243, -7.9248676)
 
 [connection signal="clicked" from="StartButton" to="." method="_on_start_button_clicked"]

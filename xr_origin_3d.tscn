@@ -93,7 +93,7 @@ mesh = SubResource("CylinderMesh_8icrd")
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 mesh = SubResource("SphereMesh_8icrd")
 
-[node name="Body" type="Area3D" parent="." unique_id=850178906]
+[node name="Body" type="Area3D" parent="." unique_id=850178906 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 collision_mask = 18
 
