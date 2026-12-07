@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cs84qhhybe7i2"]
 
-[ext_resource type="Script" uid="uid://chm74v7h5mm8w" path="res://xr_origin_3d.gd" id="1_vwqiv"]
-[ext_resource type="Script" uid="uid://ba7e3ouo1f0ad" path="res://left_hand.gd" id="2_yu5ic"]
-[ext_resource type="Script" uid="uid://2ge3wqlxwi0n" path="res://right_hand.gd" id="3_ojcpv"]
+[ext_resource type="Script" uid="uid://chm74v7h5mm8w" path="res://XR/xr_origin_3d.gd" id="1_vwqiv"]
+[ext_resource type="Script" uid="uid://ba7e3ouo1f0ad" path="res://XR/left_hand.gd" id="2_yu5ic"]
+[ext_resource type="Script" uid="uid://2ge3wqlxwi0n" path="res://XR/right_hand.gd" id="3_ojcpv"]
 [ext_resource type="PackedScene" uid="uid://ctltchlf2j2r4" path="res://addons/xr-simulator/XRSimulator.tscn" id="4_2nlyf"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gt5wo"]

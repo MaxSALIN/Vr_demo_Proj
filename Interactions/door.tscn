@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pedt1da2hk3k"]
 
-[ext_resource type="Script" uid="uid://dnq7vqw1yct1v" path="res://door.gd" id="1_ba8gm"]
-[ext_resource type="Script" uid="uid://bgxktcbsi5miy" path="res://door_opening.gd" id="2_v6xrn"]
+[ext_resource type="Script" uid="uid://dnq7vqw1yct1v" path="res://Interactions/door.gd" id="1_ba8gm"]
+[ext_resource type="Script" uid="uid://bgxktcbsi5miy" path="res://Interactions/door_opening.gd" id="2_v6xrn"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_fl4j6"]
 size = Vector3(0.8, 2, 0.2)

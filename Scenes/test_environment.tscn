@@ -1,14 +1,12 @@
-[gd_scene format=3 uid="uid://vfvj7ked0hs0"]
+[gd_scene format=3 uid="uid://ckjym22tdcqyx"]
 
-[ext_resource type="Script" uid="uid://d1uw0wo7143kf" path="res://test_environment.gd" id="1_bewof"]
-[ext_resource type="Texture2D" uid="uid://b12uk2snpibkl" path="res://ground_texture.png" id="2_2uuf8"]
-[ext_resource type="Script" uid="uid://dfvioo5g8ibul" path="res://start_button.gd" id="3_fawhu"]
-[ext_resource type="PackedScene" uid="uid://cs84qhhybe7i2" path="res://xr_origin_3d.tscn" id="4_y1epm"]
-[ext_resource type="PackedScene" uid="uid://pedt1da2hk3k" path="res://door.tscn" id="5_kexqg"]
-[ext_resource type="PackedScene" uid="uid://4wx6hudxokhl" path="res://turn_face_npc.tscn" id="6_2uuf8"]
+[ext_resource type="Script" uid="uid://d1uw0wo7143kf" path="res://Scenes/test_environment.gd" id="1_k0r8c"]
+[ext_resource type="Texture2D" uid="uid://b12uk2snpibkl" path="res://Textures/ground_texture.png" id="2_ncdvc"]
+[ext_resource type="Script" uid="uid://dfvioo5g8ibul" path="res://Interactions/start_button.gd" id="3_k0r8c"]
+[ext_resource type="PackedScene" uid="uid://cs84qhhybe7i2" path="res://XR/xr_origin_3d.tscn" id="4_2tmqo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nlyf"]
-albedo_texture = ExtResource("2_2uuf8")
+albedo_texture = ExtResource("2_ncdvc")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
@@ -26,7 +24,7 @@ size = Vector3(1, 0.1, 0.6)
 size = Vector3(1, 0.1, 0.6)
 
 [node name="TestEnvironment" type="Node3D" unique_id=1393345952]
-script = ExtResource("1_bewof")
+script = ExtResource("1_k0r8c")
 
 [node name="Ground" type="Area3D" parent="." unique_id=295669828]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.1, 0)
@@ -40,11 +38,11 @@ shape = SubResource("BoxShape3D_3ykjp")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1915755694]
 transform = Transform3D(1, 0, 0, 0, 0.38211903, 0.9241131, 0, -0.9241131, 0.38211903, 0, 3.3324652, 0)
 
-[node name="StartButton" type="Area3D" parent="." unique_id=1167465803 groups=["interactable"]]
+[node name="StartButton" type="Area3D" parent="." unique_id=1167465803 groups=["button"]]
 transform = Transform3D(1, 0, 0, 0, -0.25001845, -0.9682411, 0, 0.9682411, -0.25001845, 0.079277515, 1.610867, -9.336124)
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("3_fawhu")
+script = ExtResource("3_k0r8c")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StartButton" unique_id=1856423078]
 transform = Transform3D(1, 0, 0, 0, 0.9988214, 0.04853885, 0, -0.04853885, 0.9988214, 0, 0, 0)
@@ -60,12 +58,6 @@ text = "Click here!"
 font_size = 40
 outline_size = 0
 
-[node name="XROrigin3D" parent="." unique_id=1938383279 instance=ExtResource("4_y1epm")]
-
-[node name="Door" parent="." unique_id=1949189702 instance=ExtResource("5_kexqg")]
-transform = Transform3D(0.9252418, 0, -0.3793779, 0, 1, 0, 0.3793779, 0, 0.9252418, 3.34, 1, -8.816)
-
-[node name="TurnFaceNPC" parent="." unique_id=340370603 instance=ExtResource("6_2uuf8")]
-transform = Transform3D(-0.7783305, 0, 0.6278548, 0, 1, 0, -0.6278548, 0, -0.7783305, -8.058385, 0.43683243, -7.9248676)
+[node name="XROrigin3D" parent="." unique_id=1938383279 instance=ExtResource("4_2tmqo")]
 
 [connection signal="clicked" from="StartButton" to="." method="_on_start_button_clicked"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hah1tbh67hij"]
 
-[ext_resource type="Shader" uid="uid://eh6n1al6ct8k" path="res://rivalry.gdshader" id="1_shi44"]
+[ext_resource type="Shader" uid="uid://eh6n1al6ct8k" path="res://BinoRival/rivalry.gdshader" id="1_shi44"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2b0jr"]
 albedo_color = Color(0.5036074, 0.37943912, 0.20910752, 1)
