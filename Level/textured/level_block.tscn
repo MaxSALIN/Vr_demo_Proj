@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://c3d7slml5hufg" path="res://Level/textured/rooms/kitchen_living_r.tscn" id="5_7en7w"]
 [ext_resource type="PackedScene" uid="uid://rgxfr5epok0g" path="res://Level/textured/rooms/c_bedroom.tscn" id="6_qx1jy"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(0.1, 0.18945313, 0.35853517)
+
 [node name="LevelBlock" type="Node3D" unique_id=1596481003]
 
 [node name="Hallway" parent="." unique_id=2091208840 instance=ExtResource("1_psvwb")]
@@ -26,3 +29,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6333795, 0, 5.820329)
 
 [node name="c_bedroom" parent="." unique_id=732548468 instance=ExtResource("6_qx1jy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.851991, 0, 7.6129875)
+
+[node name="Trims" type="Node3D" parent="." unique_id=384896010]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trims" unique_id=557024417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99379486, 0.092834964, -1.2960138)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trims" unique_id=1645211186]
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trims" unique_id=74015397]
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trims" unique_id=2089379162]
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Trims" unique_id=1706888305]
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Trims" unique_id=1753828735]
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Trims" unique_id=1176763347]
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Trims" unique_id=567659599]
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Trims" unique_id=812524334]
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Trims" unique_id=2015951861]
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Trims" unique_id=1780850741]
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Trims" unique_id=445654514]
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Trims" unique_id=2037059557]

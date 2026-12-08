@@ -1,54 +1,116 @@
 [gd_scene format=3 uid="uid://bho1f0psrw4hk"]
 
+[ext_resource type="Texture2D" uid="uid://cvn4m6ho7ekpq" path="res://Textures/floor/dark_wooden_planks_diff_4k.png" id="1_f57y8"]
 [ext_resource type="PackedScene" uid="uid://di2uanr4x458e" path="res://Level/textured/doorframe.tscn" id="1_mpx4e"]
+[ext_resource type="Texture2D" uid="uid://06nxu0xhqg2q" path="res://Textures/floor/dark_wooden_planks_nor_gl_4k.png" id="2_pie33"]
+[ext_resource type="Texture2D" uid="uid://c7koo5lme6mkb" path="res://Textures/floor/dark_wooden_planks_rough_4k.png" id="3_e5se7"]
+[ext_resource type="Texture2D" uid="uid://fdv42gw0m4c" path="res://Textures/wall/painted_plaster_wall_diff_4k.png" id="4_pie33"]
+[ext_resource type="Texture2D" uid="uid://b6rkle55j3wqy" path="res://Textures/wall/painted_plaster_wall_nor_gl_4k.png" id="5_060w5"]
+[ext_resource type="Texture2D" uid="uid://c728gjwd5l6ts" path="res://Textures/wall/painted_plaster_wall_rough_4k.png" id="6_bvscl"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mj355"]
 size = Vector2(4.5, 4.8)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hykhu"]
+albedo_texture = ExtResource("1_f57y8")
+roughness_texture = ExtResource("3_e5se7")
+normal_enabled = true
+normal_texture = ExtResource("2_pie33")
+uv1_scale = Vector3(2.7, 2.7, 2.7)
+
 [sub_resource type="BoxMesh" id="BoxMesh_i5uxk"]
 size = Vector3(0.12, 2.5, 4.877)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phh1m"]
+albedo_texture = ExtResource("4_pie33")
+roughness_texture = ExtResource("6_bvscl")
+normal_enabled = true
+normal_texture = ExtResource("5_060w5")
+uv1_scale = Vector3(5, 2, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62ygg"]
+albedo_texture = ExtResource("4_pie33")
+roughness_texture = ExtResource("6_bvscl")
+normal_enabled = true
+normal_texture = ExtResource("5_060w5")
+uv1_scale = Vector3(2.5, 1.875, 2.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2npmi"]
 size = Vector3(4.428, 2.5, 0.2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1p4ev"]
+albedo_texture = ExtResource("4_pie33")
+roughness_texture = ExtResource("6_bvscl")
+normal_enabled = true
+normal_texture = ExtResource("5_060w5")
+uv1_scale = Vector3(2, 2, 2)
+
 [sub_resource type="BoxMesh" id="BoxMesh_cjxub"]
 size = Vector3(1.46, 2.5, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyerg"]
+albedo_texture = ExtResource("4_pie33")
+roughness_texture = ExtResource("6_bvscl")
+normal_enabled = true
+normal_texture = ExtResource("5_060w5")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1aud6"]
 size = Vector3(2.062, 2.5, 0.12)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3ja8"]
+albedo_texture = ExtResource("4_pie33")
+roughness_texture = ExtResource("6_bvscl")
+normal_enabled = true
+normal_texture = ExtResource("5_060w5")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+
 [sub_resource type="BoxMesh" id="BoxMesh_yojed"]
 size = Vector3(0.12, 0.28113404, 1.1228027)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pi1ij"]
+albedo_texture = ExtResource("4_pie33")
+roughness_texture = ExtResource("6_bvscl")
+normal_enabled = true
+normal_texture = ExtResource("5_060w5")
+uv1_scale = Vector3(1.5, 0.422, 1.5)
 
 [node name="m_bedroom" type="Node3D" unique_id=279644376]
 
 [node name="floor" type="MeshInstance3D" parent="." unique_id=1613877880]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19940853, 0, 0.06561765)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36533868, 0, 0.06561765)
 mesh = SubResource("PlaneMesh_mj355")
+surface_material_override/0 = SubResource("StandardMaterial3D_hykhu")
 
 [node name="mbw_1" type="MeshInstance3D" parent="." unique_id=1711493523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5001643, 1.2, -0.025629908)
 mesh = SubResource("BoxMesh_i5uxk")
+surface_material_override/0 = SubResource("StandardMaterial3D_phh1m")
 
 [node name="mbw_1" type="MeshInstance3D" parent="mbw_1" unique_id=1784726300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4210916, 0, 0)
 mesh = SubResource("BoxMesh_i5uxk")
+surface_material_override/0 = SubResource("StandardMaterial3D_62ygg")
 
 [node name="mbw_2" type="MeshInstance3D" parent="." unique_id=41878877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27460384, 1.2, -2.3763824)
 mesh = SubResource("BoxMesh_2npmi")
+surface_material_override/0 = SubResource("StandardMaterial3D_1p4ev")
 
 [node name="hw_7" type="MeshInstance3D" parent="." unique_id=1693915597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2551003, 1.2000008, 2.4020014)
 mesh = SubResource("BoxMesh_cjxub")
+surface_material_override/0 = SubResource("StandardMaterial3D_tyerg")
 
 [node name="hw_8" type="MeshInstance3D" parent="." unique_id=124982293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5214362, 1.2000008, 2.3987968)
 mesh = SubResource("BoxMesh_1aud6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j3ja8")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=96001197]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.05619088, 2.3093224, 2.3984737)
 mesh = SubResource("BoxMesh_yojed")
+surface_material_override/0 = SubResource("StandardMaterial3D_pi1ij")
 
 [node name="doorframe" parent="MeshInstance3D4" unique_id=19956624 instance=ExtResource("1_mpx4e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -1.261, 0.056)
