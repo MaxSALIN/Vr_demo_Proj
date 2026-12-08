@@ -6,9 +6,20 @@
 [ext_resource type="PackedScene" uid="uid://bho1f0psrw4hk" path="res://Level/textured/rooms/m_bedroom.tscn" id="4_w60l0"]
 [ext_resource type="PackedScene" uid="uid://c3d7slml5hufg" path="res://Level/textured/rooms/kitchen_living_r.tscn" id="5_7en7w"]
 [ext_resource type="PackedScene" uid="uid://rgxfr5epok0g" path="res://Level/textured/rooms/c_bedroom.tscn" id="6_qx1jy"]
+[ext_resource type="Texture2D" uid="uid://fdv42gw0m4c" path="res://Textures/wall/painted_plaster_wall_diff_4k.png" id="7_ao6ap"]
+[ext_resource type="Texture2D" uid="uid://b6rkle55j3wqy" path="res://Textures/wall/painted_plaster_wall_nor_gl_4k.png" id="8_n4vt0"]
+[ext_resource type="Texture2D" uid="uid://c728gjwd5l6ts" path="res://Textures/wall/painted_plaster_wall_rough_4k.png" id="9_1nb8w"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-size = Vector3(0.1, 0.18945313, 0.35853517)
+[sub_resource type="BoxMesh" id="BoxMesh_dlels"]
+size = Vector3(15, 0.1, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8q6yl"]
+albedo_texture = ExtResource("7_ao6ap")
+roughness_texture = ExtResource("9_1nb8w")
+normal_enabled = true
+normal_texture = ExtResource("8_n4vt0")
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [node name="LevelBlock" type="Node3D" unique_id=1596481003]
 
@@ -30,32 +41,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6333795, 0, 5.820329)
 [node name="c_bedroom" parent="." unique_id=732548468 instance=ExtResource("6_qx1jy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.851991, 0, 7.6129875)
 
-[node name="Trims" type="Node3D" parent="." unique_id=384896010]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Trims" unique_id=557024417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99379486, 0.092834964, -1.2960138)
-mesh = SubResource("BoxMesh_g4v7s")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trims" unique_id=1645211186]
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trims" unique_id=74015397]
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trims" unique_id=2089379162]
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Trims" unique_id=1706888305]
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Trims" unique_id=1753828735]
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="Trims" unique_id=1176763347]
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Trims" unique_id=567659599]
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="Trims" unique_id=812524334]
-
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="Trims" unique_id=2015951861]
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="Trims" unique_id=1780850741]
-
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="Trims" unique_id=445654514]
-
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="Trims" unique_id=2037059557]
+[node name="Top" type="MeshInstance3D" parent="." unique_id=199495745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.469985, 3.0670075)
+visible = false
+mesh = SubResource("BoxMesh_dlels")
+surface_material_override/0 = SubResource("StandardMaterial3D_8q6yl")
