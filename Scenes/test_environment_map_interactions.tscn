@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://dfvioo5g8ibul" path="res://Interactions/start_button.gd" id="3_2n1ei"]
 [ext_resource type="PackedScene" uid="uid://cs84qhhybe7i2" path="res://XR/xr_origin_3d.tscn" id="4_1vfgm"]
 [ext_resource type="PackedScene" uid="uid://pedt1da2hk3k" path="res://Interactions/door.tscn" id="5_6e6on"]
-[ext_resource type="PackedScene" uid="uid://4wx6hudxokhl" path="res://Interactions/turn_face_npc.tscn" id="6_b1pl1"]
+[ext_resource type="PackedScene" uid="uid://co8hnwaxaedgf" path="res://Models/Ghost/ghost.tscn" id="7_58hg4"]
+[ext_resource type="PackedScene" uid="uid://2nop0fxfccsf" path="res://Models/Ghost/ghost_head_tracking.tscn" id="8_2n1ei"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nlyf"]
 albedo_texture = ExtResource("2_58hg4")
@@ -65,7 +66,10 @@ outline_size = 0
 [node name="Door" parent="." unique_id=1949189702 instance=ExtResource("5_6e6on")]
 transform = Transform3D(0.9252418, 0, -0.3793779, 0, 1, 0, 0.3793779, 0, 0.9252418, 3.34, 1, -8.816)
 
-[node name="TurnFaceNPC" parent="." unique_id=340370603 instance=ExtResource("6_b1pl1")]
-transform = Transform3D(-0.7783305, 0, 0.6278548, 0, 1, 0, -0.6278548, 0, -0.7783305, -8.058385, 0.43683243, -7.9248676)
+[node name="Ghost" parent="." unique_id=751222499 instance=ExtResource("7_58hg4")]
+transform = Transform3D(0.11797433, 0, -0.16149941, 0, 0.2, 0, 0.16149941, 0, 0.11797433, 5.885785, 0, -4.8587666)
+
+[node name="GhostHeadTracking" parent="." unique_id=378611723 instance=ExtResource("8_2n1ei")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -14.725204, 0, -11.200406)
 
 [connection signal="clicked" from="StartButton" to="." method="_on_start_button_clicked"]

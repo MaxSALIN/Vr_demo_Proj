@@ -2,7 +2,7 @@ extends Node3D
 
 
 var player : Area3D
-var head : Area3D
+var head : BoneAttachment3D
 var detection_area : Area3D
 var ray : RayCast3D
 var rotation_speed : float
@@ -11,9 +11,9 @@ var base_rotation : Vector3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	head = $Body/Head
+	head = $NexoITCH/char_grp/rig/Skeleton3D/Head
 	detection_area = $DetectionArea
-	ray = $Body/Head/RayCast3D
+	ray = $NexoITCH/char_grp/rig/Skeleton3D/Head/RayCast3D
 	rotation_speed = 0.5
 	base_rotation = global_rotation
 
@@ -24,7 +24,10 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	if has_line_of_sight(player):
-		head.look_at(player.get_node("../XRCamera3D").global_position)
+		head.override_pose = true
+		head.look_at(player.get_node("../XRCamera3D").global_position, Vector3.UP, true)
+	else:
+		head.override_pose = false
 		
 		
 func has_line_of_sight(target: Node3D) -> bool:
@@ -45,5 +48,5 @@ func _on_detection_area_area_entered(area: Area3D) -> void:
 func _on_detection_area_area_exited(area: Area3D) -> void:
 	if area == player:
 		player = null
-		head.global_rotation = base_rotation
+		head.override_pose = false
 		print("player OUT")

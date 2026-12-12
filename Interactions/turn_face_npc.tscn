@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4wx6hudxokhl"]
 
-[ext_resource type="Script" uid="uid://bgwgtp5ye8n7k" path="res://Interactions/turn_face_npc.gd" id="1_5grbl"]
+[ext_resource type="Script" uid="uid://bgwgtp5ye8n7k" path="res://Models/Ghost/head_tracking.gd" id="1_5grbl"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fl4j6"]
 height = 1.8
