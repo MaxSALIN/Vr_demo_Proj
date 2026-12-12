@@ -5,8 +5,8 @@ var player : Area3D
 var head : BoneAttachment3D
 var detection_area : Area3D
 var ray : RayCast3D
-var rotation_speed : float
-var base_rotation : Vector3
+var animation_player : AnimationPlayer
+var look_modifier: LookAtModifier3D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -14,20 +14,19 @@ func _ready() -> void:
 	head = $NexoITCH/char_grp/rig/Skeleton3D/Head
 	detection_area = $DetectionArea
 	ray = $NexoITCH/char_grp/rig/Skeleton3D/Head/RayCast3D
-	rotation_speed = 0.5
-	base_rotation = global_rotation
+	animation_player = $NexoITCH/AnimationPlayer
+	look_modifier = $NexoITCH/char_grp/rig/Skeleton3D/LookAtModifier3D
+	animation_player.play("Idle")
+	look_modifier.influence = 0.0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if not player:
-		return
-		
-	if has_line_of_sight(player):
-		head.override_pose = true
-		head.look_at(player.get_node("../XRCamera3D").global_position, Vector3.UP, true)
-	else:
-		head.override_pose = false
+	if player and has_line_of_sight(player):
+		var cam = player.get_node("../XRCamera3D")
+		look_modifier.target_node = look_modifier.get_path_to(cam)
+	
+	look_modifier.influence = move_toward(look_modifier.influence, 1.0, delta * 3.0)
 		
 		
 func has_line_of_sight(target: Node3D) -> bool:
@@ -48,5 +47,4 @@ func _on_detection_area_area_entered(area: Area3D) -> void:
 func _on_detection_area_area_exited(area: Area3D) -> void:
 	if area == player:
 		player = null
-		head.override_pose = false
 		print("player OUT")
