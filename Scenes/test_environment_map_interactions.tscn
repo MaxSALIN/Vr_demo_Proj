@@ -26,6 +26,17 @@ size = Vector3(1, 0.1, 0.6)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mdi38"]
 size = Vector3(1, 0.1, 0.6)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_si0uo"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.35686275)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fl4j6"]
+material = SubResource("StandardMaterial3D_si0uo")
+size = Vector3(1, 4, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjkgn"]
+size = Vector3(1, 4, 8)
+
 [node name="TestEnvironment" type="Node3D" unique_id=1393345952]
 script = ExtResource("1_knbtl")
 
@@ -71,5 +82,15 @@ transform = Transform3D(0.11797433, 0, -0.16149941, 0, 0.2, 0, 0.16149941, 0, 0.
 
 [node name="GhostHeadTracking" parent="." unique_id=378611723 instance=ExtResource("8_2n1ei")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -14.725204, 0, -11.200406)
+
+[node name="WallTest" type="Area3D" parent="." unique_id=1218660378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2, -11)
+collision_layer = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallTest" unique_id=829428936]
+mesh = SubResource("BoxMesh_fl4j6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallTest" unique_id=1014137685]
+shape = SubResource("BoxShape3D_jjkgn")
 
 [connection signal="clicked" from="StartButton" to="." method="_on_start_button_clicked"]
